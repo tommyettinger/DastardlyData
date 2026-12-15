@@ -52,4 +52,42 @@ public static class StringHelpers
         if (brackets) builder.Append("[]");
         return builder;
     }
+
+    public static StringBuilder AppendDictionary<TKey, TValue>(
+        this StringBuilder builder,
+        IDictionary<TKey, TValue> data,
+        string entrySeparator = ", ", string kvSeparator = ", ",
+        bool dictionaryBraces = true, bool entryBraces = true,
+        Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
+        Func<StringBuilder, TValue, StringBuilder>? valueAppender = null)
+    {
+        using IEnumerator<KeyValuePair<TKey, TValue>> e = data.GetEnumerator();
+        if (e.MoveNext())
+        {
+            if (dictionaryBraces) builder.Append('{');
+            do
+            {
+                if(entryBraces) builder.Append('{');
+                if(keyAppender == null) builder.Append(e.Current.Key);
+                else keyAppender.Invoke(builder, e.Current.Key);
+                builder.Append(kvSeparator);
+                if(valueAppender == null) builder.Append(e.Current.Value);
+                else valueAppender.Invoke(builder, e.Current.Value);
+                if(entryBraces) builder.Append('}');
+                
+                if (e.MoveNext())
+                {
+                    builder.Append(entrySeparator);
+                }
+                else
+                {
+                    if (dictionaryBraces) builder.Append('}');
+                    return builder;
+                }
+            } while (true);
+        }
+
+        if (dictionaryBraces) builder.Append("{}");
+        return builder;
+    }
 }
