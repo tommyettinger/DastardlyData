@@ -1871,7 +1871,13 @@ public class Lisque<T> : ILisque<T>, IEquatable<Lisque<T>>
     public string ToString(string separator, bool brackets = true,
         Func<StringBuilder, T, StringBuilder>? appender = null)
     {
-        return new StringBuilder(Count * 6).AppendJoin(this, separator, brackets, appender).ToString();
+        return AppendTo(new StringBuilder(Count * 6), separator, brackets, appender).ToString();
+    }
+
+    public StringBuilder AppendTo(StringBuilder builder, string separator = ", ", bool brackets = true,
+        Func<StringBuilder, T, StringBuilder>? appender = null)
+    {
+        return builder.AppendJoin(this, separator, brackets, appender);
     }
 
     /// <summary>

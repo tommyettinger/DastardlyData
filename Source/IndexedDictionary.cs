@@ -380,12 +380,24 @@ public class IndexedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ILisqu
         Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
         Func<StringBuilder, TValue, StringBuilder>? valueAppender = null)
     {
-        StringBuilder builder = new StringBuilder(Count * 10);
+        return AppendTo(
+            new StringBuilder(Count * 10),
+            entrySeparator, kvSeparator,
+            dictionaryBraces, entryBraces,
+            keyAppender, valueAppender).ToString();
+    }
+    
+    public StringBuilder AppendTo(StringBuilder builder,
+        string entrySeparator = ", ", string kvSeparator = ", ",
+        bool dictionaryBraces = true, bool entryBraces = true,
+        Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
+        Func<StringBuilder, TValue, StringBuilder>? valueAppender = null)
+    {
         if(dictionaryBraces) builder.Append('{');
         builder.AppendJoin(_lisque, entrySeparator, false,
             (sb, pair) => sb.AppendPair(pair, kvSeparator, entryBraces, keyAppender, valueAppender)); 
         if(dictionaryBraces) builder.Append('}');
-        return builder.ToString();
+        return builder;
     }
 
     /// <summary>
