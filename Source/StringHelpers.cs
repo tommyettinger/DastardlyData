@@ -7,8 +7,8 @@ public static class StringHelpers
     public static StringBuilder AppendJoin<T>(
         this StringBuilder builder,
         IEnumerable<T> data,
-        Func<StringBuilder, T, StringBuilder>? appender = null,
-        string separator = ", ", bool brackets = true)
+        string separator = ", ", bool brackets = true,
+        Func<StringBuilder, T, StringBuilder>? appender = null)
     {
         using IEnumerator<T> e = data.GetEnumerator();
         if (e.MoveNext())

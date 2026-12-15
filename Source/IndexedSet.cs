@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Text;
 
 namespace Dastardly.Data;
 
@@ -359,6 +360,17 @@ public class IndexedSet<T> : ISet<T>, ILisque<T>, IEquatable<ISet<T>> where T : 
     public static bool operator !=(IndexedSet<T>? left, IndexedSet<T>? right)
     {
         return !Equals(left, right);
+    }
+
+    public override string ToString()
+    {
+        return new StringBuilder(Count * 6).AppendJoin(this).ToString();
+    }
+
+    public string ToString(string separator, bool brackets = true,
+        Func<StringBuilder, T, StringBuilder>? appender = null)
+    {
+        return new StringBuilder(Count * 6).AppendJoin(this, separator, brackets, appender).ToString();
     }
 
     /// <summary>

@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
+using System.Text;
 
 namespace Dastardly.Data;
 
@@ -1860,6 +1861,17 @@ public class Lisque<T> : ILisque<T>, IEquatable<Lisque<T>>
     public static bool operator !=(Lisque<T>? left, Lisque<T>? right)
     {
         return !Equals(left, right);
+    }
+
+    public override string ToString()
+    {
+        return new StringBuilder(Count * 6).AppendJoin(this).ToString();
+    }
+
+    public string ToString(string separator, bool brackets = true,
+        Func<StringBuilder, T, StringBuilder>? appender = null)
+    {
+        return new StringBuilder(Count * 6).AppendJoin(this, separator, brackets, appender).ToString();
     }
 
     /// <summary>
