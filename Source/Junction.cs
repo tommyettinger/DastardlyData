@@ -85,7 +85,7 @@ public class Junction(ITerm root) : ITerm
     /// <param name="start">The first index to read from, inclusive.</param>
     /// <param name="length">The length of the substring of text to read.</param>
     /// <returns>A Lisque of the tokenized strings.</returns>
-    protected static Lisque<string> Lex(string text, int start, int length) {
+    private static Lisque<string> Lex(string text, int start, int length) {
         Lisque<string> deque = new Lisque<string>(length >> 1);
         StringBuilder sb = new StringBuilder(32);
         for (int i = start, idx = 0; idx < length; i++, idx++) {
@@ -146,7 +146,7 @@ public class Junction(ITerm root) : ITerm
     /// </remarks>
     /// <param name="tokens">A Lisque typically produced by <see cref="Lex"/>.</param>
     /// <returns>The tokens, rearranged in postfix order and with parentheses removed.</returns>
-    protected static Lisque<string> ShuntingYard(Lisque<string> tokens) {
+    private static Lisque<string> ShuntingYard(Lisque<string> tokens) {
         Lisque<string> output = new(tokens.Count), stack = new(16);
 
         foreach (var token in tokens)
