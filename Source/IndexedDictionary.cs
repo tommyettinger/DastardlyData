@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 
 namespace Dastardly.Data;
 
@@ -366,6 +367,25 @@ public class IndexedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ILisqu
     public static bool operator !=(IndexedDictionary<TKey, TValue>? left, IndexedDictionary<TKey, TValue>? right)
     {
         return !Equals(left, right);
+    }
+
+    public override string ToString()
+    {
+        return new StringBuilder(Count * 10).Append('{').AppendJoin(_lisque, ", ", false,
+            (builder, pair) => builder.AppendPair(pair)).Append('}').ToString();
+    }
+    
+    public string ToString(string entrySeparator, string kvSeparator = ", ",
+        bool dictionaryBraces = true, bool entryBraces = true,
+        Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
+        Func<StringBuilder, TValue, StringBuilder>? valueAppender = null)
+    {
+        StringBuilder builder = new StringBuilder(Count * 10);
+        if(dictionaryBraces) builder.Append('{');
+        builder.AppendJoin(_lisque, entrySeparator, false,
+            (sb, pair) => sb.AppendPair(pair, kvSeparator, entryBraces, keyAppender, valueAppender)); 
+        if(dictionaryBraces) builder.Append('}');
+        return builder.ToString();
     }
 
     /// <summary>
