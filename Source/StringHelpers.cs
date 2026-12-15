@@ -4,6 +4,7 @@ using System.Text;
 
 public static class StringHelpers
 {
+    
     public static StringBuilder AppendPair<TKey, TValue>(
         this StringBuilder builder,
         KeyValuePair<TKey, TValue> pair,

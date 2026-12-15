@@ -371,8 +371,7 @@ public class IndexedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ILisqu
 
     public override string ToString()
     {
-        return new StringBuilder(Count * 10).Append('{').AppendJoin(_lisque, ", ", false,
-            (builder, pair) => builder.AppendPair(pair)).Append('}').ToString();
+        return new StringBuilder(Count * 10).AppendDictionary(this).ToString();
     }
     
     public string ToString(string entrySeparator, string kvSeparator = ", ",
@@ -393,11 +392,7 @@ public class IndexedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ILisqu
         Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
         Func<StringBuilder, TValue, StringBuilder>? valueAppender = null)
     {
-        if(dictionaryBraces) builder.Append('{');
-        builder.AppendJoin(_lisque, entrySeparator, false,
-            (sb, pair) => sb.AppendPair(pair, kvSeparator, entryBraces, keyAppender, valueAppender)); 
-        if(dictionaryBraces) builder.Append('}');
-        return builder;
+        return builder.AppendDictionary(this, entrySeparator, kvSeparator, dictionaryBraces, entryBraces, keyAppender, valueAppender);
     }
 
     /// <summary>
