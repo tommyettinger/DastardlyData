@@ -4,6 +4,24 @@ using System.Text;
 
 public static class StringHelpers
 {
+    public static StringBuilder Append<TKey, TValue>(
+        this StringBuilder builder,
+        KeyValuePair<TKey, TValue> pair,
+        string separator = ", ", bool braces = true,
+        Func<StringBuilder, TKey, StringBuilder>? keyAppender = null,
+        Func<StringBuilder, TValue, StringBuilder>? valueAppender = null
+        )
+    {
+        if(braces) builder.Append('{');
+        if(keyAppender == null) builder.Append(pair.Key);
+        else keyAppender.Invoke(builder, pair.Key);
+        builder.Append(separator);
+        if(valueAppender == null) builder.Append(pair.Value);
+        else valueAppender.Invoke(builder, pair.Value);
+        if(braces) builder.Append('}');
+        return builder;
+    }
+
     public static StringBuilder AppendJoin<T>(
         this StringBuilder builder,
         IEnumerable<T> data,
